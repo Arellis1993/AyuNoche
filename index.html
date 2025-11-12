@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyuNoche 🌙✨ - Tu Guía de Ayuno Intermitente</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* Estilos CSS (Versión Compacta y Elegante) */
+        :root {
+            --color-background-dark: #121A2C; /* Azul noche muy oscuro */
+            --color-primary-text: #E0E7FF; /* Blanco azulado para texto principal */
+            --color-accent-gold: #FFD700; /* Dorado brillante */
+            --color-accent-light: #6A82FB; /* Azul claro / púrpura sutil */
+            --color-card-background: #1F2937; /* Gris oscuro para tarjetas */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-background-dark);
+            color: var(--color-primary-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-image: radial-gradient(circle at top left, #2C3E50 0%, #000000 100%); 
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary-text);
+        }
+
+        .header .logo i {
+            color: var(--color-accent-gold);
+            margin-right: 0.5rem;
+            margin-left: 0.2rem;
+        }
+
+        .header .settings {
+            font-size: 0.9rem;
+            color: var(--color-primary-text);
+            opacity: 0.7;
+        }
+
+        .header .settings i {
+            margin-left: 0.5rem;
+            color: var(--color-accent-gold);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- Sección del Contador (Optimizado para Elegancia) --- */
+
+        .counter-section {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .subtitle {
+            font-weight: 400;
+            color: var(--color-accent-light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .counter-circle {
+            /* TAMAÑO REDUCIDO */
+            width: 180px; 
+            height: 180px;
+            background: linear-gradient(145deg, #1f2a3e, #1a2233);
+            /* BORDE MÁS FINO */
+            border: 2px solid var(--color-accent-gold); 
+            border-radius: 50%;
+            margin: 1.5rem auto; /* MARGEN AJUSTADO */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .counter-circle::before,
+        .counter-circle::after {
+            content: '';
+            position: absolute;
+            background: radial-gradient(circle, var(--color-accent-gold) 1px, transparent 1.5px);
+            opacity: 0.6;
+        }
+        .counter-circle::before { top: 10%; left: 20%; width: 20px; height: 20px; }
+        .counter-circle::after { bottom: 15%; right: 25%; width: 15px; height: 15px; }
+
+
+        .count-number {
+            font-family: var(--font-heading);
+            /* NÚMERO MÁS PEQUEÑO */
+            font-size: 4.5rem; 
+            font-weight: 700;
+            color: var(--color-accent-gold);
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .count-label {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--color-primary-text);
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .current-streak-label {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--color-accent-light);
+            margin-top: 0.2rem;
+        }
+
+        .elegant-button {
+            background-color: var(--color-accent-gold);
+            color: var(--color-background-dark);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 8px 15px rgba(255, 215, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .elegant-button:hover {
+            background-color: #FFC107;
+            box-shadow: 0 12px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .elegant-button:active {
+            transform: translateY(3px);
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- Cita Inspiradora --- */
+
+        .inspirational-quote {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.6rem;
+            text-align: center;
+            margin: 3.5rem 0;
+            padding: 1.2rem 2.5rem;
+            border-left: 5px solid var(--color-accent-light);
+            color: var(--color-primary-text);
+            background-color: rgba(31, 41, 55, 0.6);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Estadísticas y Historial (Optimizado para Compacidad) --- */
+
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem; /* MARGEN REDUCIDO */
+        }
+
+        .stat-card {
+            flex: 1;
+            background: var(--color-card-background);
+            /* RELLENO INTERNO REDUCIDO */
+            padding: 1.5rem; 
+            border-radius: 10px; /* BORDE MÁS SUAVE */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); 
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card h3 {
+            /* TÍTULO MÁS PEQUEÑO */
+            font-size: 1rem; 
+            margin-top: 0;
+            margin-bottom: 0.5rem; /* ESPACIO REDUCIDO */
+            color: var(--color-primary-text);
+            opacity: 0.8;
+        }
+
+        .stat-card h3 i {
+            margin-left: 0.5rem;
+            color: var(--color-accent-gold);
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            /* VALOR MÁS PEQUEÑO */
+            font-size: 2rem; 
+            font-weight: 700;
+            color: var(--color-accent-gold);
+            margin: 0.5rem 0 0; /* MARGEN REDUCIDO */
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+        }
+
+        .history-section h2, .history-section h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary-text);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .history-section h3 {
+            font-size: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .history-section h2 i, .history-section h3 i {
+            color: var(--color-accent-gold);
+        }
+
+        .graph-container {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            height: 250px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .history-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .history-list li {
+            background-color: var(--color-card-background);
+            /* BORDE MÁS FINO */
+            border-left: 4px solid var(--color-accent-light); 
+            /* RELLENO MÁS COMPACTO */
+            padding: 0.8rem 1.5rem; 
+            margin-bottom: 0.6rem; /* ESPACIO ENTRE ÍTEMS REDUCIDO */
+            border-radius: 6px; /* BORDE MÁS SUAVE */
+            display: flex;
+            justify-content: space-between;
+            font-weight: 400;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            align-items: center;
+        }
+
+        .history-list li span:first-child {
+            color: var(--color-primary-text);
+            opacity: 0.9;
+        }
+
+        .history-list li span:last-child {
+            color: var(--color-accent-gold);
+            font-weight: 600;
+        }
+        .history-list li i {
+            margin-right: 0.5rem;
+            color: var(--color-accent-gold);
+        }
+
+
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            color: #9CA3AF;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer i {
+            color: var(--color-accent-gold);
+            margin-left: 0.5rem;
+        }
+
+        /* Media Query para responsividad en móviles (Optimizado) */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .header .logo {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .counter-circle {
+                width: 160px; /* Aún más pequeño en móvil */
+                height: 160px;
+            }
+            .count-number {
+                font-size: 3.5rem;
+            }
+            .elegant-button {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+            .inspirational-quote {
+                font-size: 1.3rem;
+                padding: 1rem 1.5rem;
+            }
+            .stats-section {
+                flex-direction: column;
+            }
+            .stat-card {
+                padding: 1.2rem;
+            }
+            .stat-value {
+                font-size: 1.8rem;
+            }
+            .history-section h2 {
+                font-size: 1.5rem;
+            }
+            .history-list li {
+                padding: 0.8rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-moon"></i> AyuNoche <i class="fas fa-star"></i>
+        </div>
+        <div class="settings">
+            <span>Sesión Exitosa</span> <i class="fas fa-cog"></i>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="counter-section">
+            <p class="subtitle">Progreso de la Racha Actual</p>
+            <div id="counterDisplay" class="counter-circle">
+                <span id="streakCount" class="count-number">0</span>
+                <span class="count-label">NOCHES AYUNADAS</span>
+                <span id="currentStreakLabel" class="current-streak-label">Racha Actual: 0 días</span>
+            </div>
+            
+            <button id="logDinnerButton" class="elegant-button">
+                ¡Hoy **NO CENO**. Contar! <i class="fas fa-magic"></i>
+            </button>
+        </section>
+        
+        <blockquote id="quoteDisplay" class="inspirational-quote">
+            "Duerme ligero, despierta fuerte."
+        </blockquote>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Racha Más Larga <i class="fas fa-fire-alt"></i></h3>
+                <p id="longestStreak" class="stat-value">0 días</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Registrado <i class="fas fa-star"></i></h3>
+                <p id="totalCount" class="stat-value">0 cenas</p>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>Mi Progreso Mensual <i class="fas fa-chart-line"></i></h2>
+            <div class="graph-container">
+                <canvas id="progressChart"></canvas> 
+            </div>
+            
+            <h3>Diario de Noches <i class="fas fa-list-ul"></i></h3>
+            <ul id="historyList" class="history-list">
+                </ul>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Tu camino hacia la elegancia y la salud. <i class="fas fa-heart"></i></p>
+    </footer>
+
+    <script>
+        // Lógica JavaScript (Directamente en el HTML)
+        // Constantes y Elementos del DOM
+        const logDinnerButton = document.getElementById('logDinnerButton');
+        const streakCountDisplay = document.getElementById('streakCount');
+        const currentStreakLabel = document.getElementById('currentStreakLabel');
+        const longestStreakDisplay = document.getElementById('longestStreak');
+        const totalCountDisplay = document.getElementById('totalCount');
+        const historyList = document.getElementById('historyList');
+        const chartCanvas = document.getElementById('progressChart'); // Elemento para el gráfico
+
+        // Variables de almacenamiento local
+        const STORAGE_KEY = 'ayunoche_data_starry'; 
+        let data = loadData();
+
+        let progressChart = null; // Variable para almacenar la instancia del gráfico
+
+        /**
+         * Carga los datos guardados del localStorage o inicializa si no existen.
+         */
+        function loadData() {
+            const json = localStorage.getItem(STORAGE_KEY);
+            if (json) {
+                return JSON.parse(json);
+            }
+            // Estructura inicial de los datos
+            return {
+                loggedDates: [], // Array de strings 'YYYY-MM-DD'
+                currentStreak: 0,
+                longestStreak: 0,
+                totalCenas: 0
+            };
+        }
+
+        /**
+         * Guarda los datos en el localStorage.
+         */
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        /**
+         * Inicializa o actualiza el gráfico de barras del progreso mensual.
+         */
+        function updateProgressChart() {
+            // 1. Prepara los datos del mes actual
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            let labels = []; // Días del mes (1, 2, 3, ...)
+            let chartData = []; // Valores: 1 si ayunó, 0 si no
+            
+            for (let i = 1; i <= daysInMonth; i++) {
+                labels.push(i);
+                const dayStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                
+                // Verifica si la fecha está registrada. Si lo está, el valor es 1 (AyuNoche), si no, es 0.
+                const isLogged = data.loggedDates.some(date => date === dayStr);
+                chartData.push(isLogged ? 1 : 0);
+            }
+            
+            // 2. Configuración de Chart.js
+            const config = {
+                type: 'bar', // Gráfico de barras
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'AyuNoches del Mes',
+                        data: chartData,
+                        backgroundColor: chartData.map(val => 
+                            val === 1 ? 'rgba(255, 215, 0, 0.8)' : 'rgba(255, 255, 255, 0.1)' // Dorado para éxito, gris/transparente para pendiente
+                        ),
+                        borderRadius: 4,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false // Ocultar la leyenda
+                        },
+                        tooltip: {
+                            // Muestra si fue una AyuNoche o no
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw === 1 ? '✅ AyuNoche Completada' : 'Día Pendiente';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#E0E7FF' }
+                        },
+                        y: {
+                            display: false, // Ocultar el eje Y
+                            max: 1.2, // Un poco más de 1 para que las barras no toquen el tope
+                            min: 0
+                        }
+                    }
+                }
+            };
+
+            // 3. Destruir y crear el gráfico
+            if (progressChart) {
+                progressChart.destroy();
+            }
+            progressChart = new Chart(chartCanvas, config);
+        }
+
+
+        /**
+         * Actualiza todos los elementos visuales de la interfaz, incluyendo el gráfico.
+         */
+        function updateUI() {
+            streakCountDisplay.textContent = data.currentStreak;
+            currentStreakLabel.textContent = `Racha Actual: ${data.currentStreak} días`;
+            longestStreakDisplay.textContent = `${data.longestStreak} días`;
+            totalCountDisplay.textContent = `${data.totalCenas} cenas`;
+            renderHistory();
+            checkIfLoggedToday();
+            // Asegurarse de que Chart.js esté cargado antes de intentar renderizar
+            if (typeof Chart !== 'undefined') {
+                updateProgressChart(); 
+            } else {
+                console.error("Chart.js no está cargado. Asegúrate de incluir el script CDN.");
+            }
+        }
+
+        /**
+         * Renderiza la lista de fechas registradas.
+         */
+        function renderHistory() {
+            historyList.innerHTML = '';
+            const dates = data.loggedDates.slice().reverse(); // Copia y muestra la más reciente primero
+
+            if (dates.length === 0) {
+                historyList.innerHTML = '<li><i class="fas fa-moon"></i> Aún no has registrado ninguna AyuNoche. ¡El universo te espera!</li>';
+                return;
+            }
+
+            dates.forEach(dateStr => {
+                const li = document.createElement('li');
+                // Formatear la fecha para la visualización (ej. 14 de Noviembre de 2025)
+                const formattedDate = new Date(dateStr + 'T00:00:00').toLocaleDateString('es-ES', {
+                    year: 'numeric', month: 'long', day: 'numeric'
+                });
+                li.innerHTML = `
+                    <span>${formattedDate}</span>
+                    <span><i class="fas fa-check-circle"></i> Noche Completada</span>
+                `;
+                historyList.appendChild(li);
+            });
+        }
+
+        /**
+         * Lógica para registrar una "No Cena" y actualizar las rachas.
+         */
+        function logDinner() {
+            const today = new Date();
+            // Obtener la fecha en formato 'YYYY-MM-DD'
+            const todayStr = today.toISOString().split('T')[0];
+            
+            // Evitar registrar dos veces el mismo día
+            if (data.loggedDates.includes(todayStr)) {
+                alert('Ya registraste tu AyuNoche por hoy. ¡Disfruta de tu descanso estrellado!');
+                return;
+            }
+
+            // --- Lógica de la Racha ---
+            const yesterday = new Date(today);
+            yesterday.setDate(today.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split('T')[0];
+
+            data.loggedDates.push(todayStr);
+            data.totalCenas++;
+
+            // Si la última entrada fue ayer, la racha continúa
+            // Asegurarse de que yesterdayStr esté en el array
+            const lastLoggedDate = data.loggedDates[data.loggedDates.length - 2]; // Penúltima fecha
+            if (lastLoggedDate && lastLoggedDate === yesterdayStr) {
+                data.currentStreak++;
+            } else {
+                // Si no fue ayer, la racha se reinicia a 1
+                data.currentStreak = 1; 
+            }
+
+            // Actualizar la racha más larga
+            if (data.currentStreak > data.longestStreak) {
+                data.longestStreak = data.currentStreak;
+            }
+
+            saveData();
+            updateUI();
+            alert(`¡Felicidades! Llevas ${data.currentStreak} noches de AyuNoche. ¡El cosmos te acompaña!`);
+        }
+
+        /**
+         * Deshabilita el botón si ya se registró hoy.
+         */
+        function checkIfLoggedToday() {
+            const today = new Date().toISOString().split('T')[0];
+            const logged = data.loggedDates.includes(today);
+
+            if (logged) {
+                logDinnerButton.disabled = true;
+                logDinnerButton.innerHTML = '✅ AyuNoche de Hoy Registrada <i class="fas fa-check"></i>';
+                logDinnerButton.style.backgroundColor = '#4A5568'; /* Gris oscuro para deshabilitado */
+                logDinnerButton.style.boxShadow = 'none';
+                logDinnerButton.style.color = '#CBD5E0';
+            } else {
+                logDinnerButton.disabled = false;
+                logDinnerButton.innerHTML = '¡Hoy **NO CENO**. Contar! <i class="fas fa-magic"></i>';
+                logDinnerButton.style.backgroundColor = 'var(--color-accent-gold)';
+                logDinnerButton.style.boxShadow = '0 8px 15px rgba(255, 215, 0, 0.3)';
+                logDinnerButton.style.color = 'var(--color-background-dark)';
+            }
+        }
+
+        // Escuchador de eventos
+        logDinnerButton.addEventListener('click', logDinner);
+
+        // --- Funcionalidad Extra: Citas Inspiradoras ---
+
+        const quotes = [
+            "Duerme ligero, despierta fuerte.",
+            "Cada noche de ayuno es una inversión en tu bienestar.",
+            "El cuerpo que quieres se consigue con lo que haces después de cerrar la nevera.",
+            "Tu fuerza reside en la disciplina de tus hábitos.",
+            "La elegancia es un hábito, no un acto. Tu ayuno, tu elegancia.",
+            "En la calma de la noche, construyes un tú más fuerte.",
+            "Hoy, tu fortaleza interna es mayor que el antojo de la cena. ¡Brilla!"
+        ];
+
+        function setDailyQuote() {
+            const today = new Date().getDay(); // Número del día (0-6)
+            const quoteIndex = today % quotes.length;
+            document.getElementById('quoteDisplay').textContent = `"${quotes[quoteIndex]}"`;
+        }
+
+        setDailyQuote(); // Establecer la cita al cargar
+
+        // Inicializar la interfaz al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            setDailyQuote();
+        });
+    </script> 
+</body>
+</html>
